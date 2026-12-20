@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {examples,leadScore,rankStates,savings,forecast,proposal,parseCSV,toCSV} from '../src/model.js';
+test('score is deterministic and bounded',()=>{for(const p of examples){const score=leadScore(p);assert.equal(score,leadScore(p));assert.ok(score>=0&&score<=100);}});
+test('market totals preserve all prospects and rank descending',()=>{const ranks=rankStates(examples);assert.equal(ranks.reduce((n,r)=>n+r.count,0),examples.length);assert.ok(ranks.every((r,i)=>i===0||r.spend<=ranks[i-1].spend));});
+test('calculator computes savings and payback',()=>{const r=savings({litres:10000,dieselPrice:1200,gasCost:7500000,conversion:30000000});assert.equal(r.monthly,4500000);assert.equal(r.annual,54000000);assert.equal(r.payback,30000000/4500000);assert.equal(r.percent,37.5);});
+test('loss case has no payback; invalid inputs rejected',()=>{assert.equal(savings({litres:1,dieselPrice:100,gasCost:200,conversion:1}).payback,null);assert.throws(()=>savings({litres:-1,dieselPrice:1,gasCost:0,conversion:0}));});
+test('linear forecasts preserve trend and nonnegative lower bound',()=>{assert.deepEqual(forecast([10,20,30],3),[40,50,60]);assert.deepEqual(forecast([3,2,1],3),[0,0,0]);});
+test('CSV roundtrip handles quoted commas and rejects invalid rows',()=>{const raw='name,state,industry,litres,readiness,access,interest\n"A, Co",FCT,Manufacturing,1000,.7,.8,.9';const p=parseCSV(raw)[0];assert.equal(p.name,'A, Co');assert.equal(p.litres,1000);assert.equal(parseCSV(toCSV([p]))[0].name,p.name);assert.throws(()=>parseCSV(raw.replace('.9','1.9')));});
+test('brief contains customer name and non-binding caveat',()=>{assert.match(proposal(examples[0]),/NON-BINDING/);assert.ok(proposal(examples[0]).includes(examples[0].name));});
