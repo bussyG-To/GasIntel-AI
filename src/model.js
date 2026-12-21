@@ -1,4 +1,4 @@
-// All numbers in the bundled fixtures are synthetic, not observed Nigerian market data.
+// All numbers in the bundled scenario fixtures are synthetic, not observed Nigerian market data.
 export const states = ['FCT','Kaduna','Kano','Niger','Plateau','Katsina','Nasarawa','Kogi','Bauchi','Jigawa'];
 export const industries = ['Manufacturing','Food processing','Hospitality','Healthcare','Logistics','Mining','Power'];
 export const examples = [

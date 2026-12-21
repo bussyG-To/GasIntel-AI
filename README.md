@@ -36,7 +36,7 @@ The weighted 9-nearest-neighbours classifier learns from 96 deterministic **synt
 
 State rankings use an illustrative spend proxy (diesel litres × diesel price × gas-spend ratio). This is neither actual demand in standard cubic feet nor expected supplier profit, and does not account for capacity, delivery costs or licensing. Trend forecasts fit ordinary least squares to generated illustrative history, not actual market observations.
 
-All bundled company names and energy figures are fictional. Local CSV uploads are not automatically verified. The sales assistant uses deterministic text templates; an LLM, RAG, live research and autonomous sales outreach are **not** included in this version.
+All bundled scenario company names and scenario energy figures are fictional; the separate industrial directory contains sourced company records. Local CSV uploads are not automatically verified. The sales assistant uses deterministic text templates; an LLM, RAG, live research and autonomous sales outreach are **not** included in this version.
 
 ## Architecture
 
@@ -67,3 +67,11 @@ CSV: `name,state,industry,litres,readiness,access,interest`. Use monthly diesel 
 - [Midstream and Downstream Petroleum Operations Regulations](https://pia.gov.ng/wp-content/uploads/2022/07/Midstream-and-Downstream-Petroleum-Operations-Regulations-2022.pdf)
 
 This is decision-support software, not operational gas control, regulated trading, a commercial quotation, legal advice or engineering approval. Actual gas sales and transportation require appropriate agreements, licensing, safety and commercial assessment.
+
+## Nigerian industrial market dataset (v0.2)
+
+The **Industrial market** tab provides a curated, source-backed snapshot of 38 industrial company/facility records across 20 states and the FCT, including 10 AKK-corridor records. Records identify public company/location/sector information, with source URLs, publisher type and review date (2026-12-21). Seven records carry company-reported production scale, with original units. These are neither gas consumption nor plant utilisation. Older sources and office-only records are labelled for follow-up.
+
+The dataset is in `src/market.js`. The directory supports search, state and sector filters, corridor filtering, local qualification worksheets, filtered CSV export and non-binding discovery briefs. The worksheet requires explicit user-entered energy inputs and an evidence note before displaying an illustrative score and spend proxy; its assessments are retained only in the current browser. Actual gas availability, fuel mix, customer interest, active facility status and demand are unknown unless independently validated. The legacy scenario dashboard remains separate, containing synthetic examples and user-imported scenario records.
+
+Sources include company publications from Dangote Cement, BUA Cement, Nigerian Bottling Company, Nigerian Breweries, Olam Agri, Sika, Chagoury Group, Grand Cereals and FMN; and public bodies including InvestJigawa, NSDC, the State House and Bank of Industry. Source links are attached to each directory record. This is a researched snapshot, not a continuously updated API or comprehensive Nigerian industrial census.
